@@ -1,14 +1,16 @@
 <script setup lang="ts">
 import { RouterLink, RouterView } from 'vue-router'
+import { count } from './cart'
 </script>
 
 <template>
   <header class="navbar">
-    <span class="logo">My Vue App</span>
+    <RouterLink to="/" class="logo">🌿 Glow Skin</RouterLink>
     <nav>
       <RouterLink to="/">Home</RouterLink>
-      <RouterLink to="/about">About</RouterLink>
+      <RouterLink to="/shop">Shop</RouterLink>
       <RouterLink to="/contact">Contact</RouterLink>
+      <RouterLink to="/shop" class="cart-pill">🛒 {{ count }}</RouterLink>
     </nav>
   </header>
 
@@ -16,7 +18,7 @@ import { RouterLink, RouterView } from 'vue-router'
     <RouterView />
   </main>
 
-  <footer class="footer">© 2026 My Vue App</footer>
+  <footer class="footer">© 2026 Glow Skin · Be kind to your skin 🌸</footer>
 </template>
 
 <style>
@@ -28,8 +30,8 @@ import { RouterLink, RouterView } from 'vue-router'
 
 body {
   font-family: 'Segoe UI', Arial, sans-serif;
-  background: #f4f6fb;
-  color: #2c3e50;
+  background: #fdf8f5;
+  color: #4a3f3f;
   min-height: 100vh;
 }
 
@@ -37,42 +39,51 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 16px 32px;
-  background: #42b883;
-  color: white;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  padding: 16px 40px;
+  background: white;
+  box-shadow: 0 2px 12px rgba(201, 120, 138, 0.15);
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
 
-.logo {
-  font-size: 1.3rem;
+.navbar .logo {
+  font-size: 1.4rem;
   font-weight: 700;
+  color: #c9788a;
+  text-decoration: none;
 }
 
 .navbar nav {
   display: flex;
-  gap: 8px;
+  gap: 6px;
+  align-items: center;
 }
 
-.navbar a {
-  color: white;
+.navbar nav a {
+  color: #4a3f3f;
   text-decoration: none;
   padding: 8px 16px;
   border-radius: 20px;
   transition: background 0.2s;
 }
 
-.navbar a:hover {
-  background: rgba(255, 255, 255, 0.2);
+.navbar nav a:hover {
+  background: #fbeaea;
 }
 
-.navbar a.router-link-exact-active {
-  background: white;
-  color: #42b883;
+.navbar nav a.router-link-exact-active {
+  background: #c9788a;
+  color: white;
+}
+
+.cart-pill {
+  background: #fbeaea;
   font-weight: 600;
 }
 
 .container {
-  max-width: 800px;
+  max-width: 1000px;
   margin: 40px auto;
   padding: 0 20px;
 }
@@ -80,47 +91,103 @@ body {
 .card {
   background: white;
   padding: 32px;
-  border-radius: 16px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-}
-
-.card h1 {
-  margin-bottom: 12px;
-  color: #35495e;
-}
-
-.card p {
-  line-height: 1.7;
-  margin-bottom: 12px;
+  border-radius: 20px;
+  box-shadow: 0 6px 20px rgba(201, 120, 138, 0.12);
 }
 
 .btn {
   display: inline-block;
-  background: #42b883;
+  background: #c9788a;
   color: white;
   border: none;
-  padding: 12px 24px;
-  border-radius: 8px;
+  padding: 12px 26px;
+  border-radius: 24px;
   font-size: 1rem;
   cursor: pointer;
   text-decoration: none;
-  transition: background 0.2s;
+  transition: background 0.2s, transform 0.1s;
 }
 
 .btn:hover {
-  background: #36a374;
+  background: #b5657a;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-small {
+  padding: 8px 18px;
+  font-size: 0.9rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.product {
+  background: white;
+  border-radius: 20px;
+  padding: 24px;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(201, 120, 138, 0.12);
+  transition: transform 0.2s;
+}
+
+.product:hover {
+  transform: translateY(-4px);
+}
+
+.product .emoji {
+  font-size: 3.5rem;
+  background: #fbeaea;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+}
+
+.product .tag {
+  font-size: 0.75rem;
+  color: #c9788a;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.product h3 {
+  margin: 6px 0;
+  font-size: 1.05rem;
+}
+
+.product p {
+  font-size: 0.9rem;
+  color: #8a7d7d;
+  margin-bottom: 12px;
+}
+
+.product .price {
+  display: block;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 12px;
 }
 
 .footer {
   text-align: center;
-  padding: 24px;
-  color: #888;
+  padding: 30px;
+  color: #a09494;
 }
 
 @media (max-width: 600px) {
   .navbar {
     flex-direction: column;
     gap: 10px;
+    padding: 14px;
   }
 }
 </style>
